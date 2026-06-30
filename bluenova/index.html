@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BlueNova Technologies - Soluciones Tecnológicas</title>
+    <style>
+        :root {
+            --primary-color: #003366;   /* Azul Oscuro (Confianza) */
+            --secondary-color: #0056b3; /* Azul Eléctrico (Innovación) */
+            --accent-color: #00bcd4;    /* Cian / Celeste (Tecnología) */
+            --bg-light: #f8fafc;
+            --text-dark: #0f172a;
+            --whatsapp-color: #25d366;
+            --suggest-color: #f39c12;   /* Naranja para Sugerencias */
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            line-height: 1.6;
+        }
+
+        /* --- 1. LOGO Y SLOGAN --- */
+        header {
+            background-color: white;
+            padding: 20px 10px;
+            text-align: center;
+            border-bottom: 3px solid var(--secondary-color);
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+        }
+
+        .logo-container h1 {
+            font-size: 28px;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 800;
+            margin-bottom: 2px;
+        }
+
+        .logo-container span {
+            color: var(--accent-color);
+        }
+
+        .logo-container .slogan {
+            font-size: 14px;
+            color: #475569;
+            font-style: italic;
+            font-weight: 500;
+            letter-spacing: 1px;
+            display: block;
+        }
+
+        /* --- 2. MENÚ DE NAVEGACIÓN --- */
+        nav {
+            background-color: var(--primary-color);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            list-style: none;
+        }
+
+        .nav-links a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 15px 18px;
+            font-weight: 600;
+            font-size: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            background-color: var(--secondary-color);
+            color: #e2e8f0;
+        }
+
+        /* --- 3. HERO --- */
+        .hero {
+            background: linear-gradient(rgba(0, 51, 102, 0.85), rgba(15, 23, 42, 0.9)), url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1200&q=80') no-repeat center center/cover;
+            height: 380px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 20px;
+        }
+
+        .hero h2 {
+            font-size: 34px;
+            margin-bottom: 15px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.4);
+        }
+
+        .hero p {
+            font-size: 18px;
+            background-color: rgba(0, 188, 212, 0.2);
+            border: 1px solid var(--accent-color);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-style: italic;
+        }
+
+        /* --- SECCIONES GENERALES --- */
+        section {
+            padding: 60px 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+            scroll-margin-top: 60px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 26px;
+            margin-bottom: 40px;
+            color: var(--primary-color);
+            font-weight: 700;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 4px;
+            background-color: var(--accent-color);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        /* --- SECCIÓN: NOSOTROS --- */
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .about-card {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            border-top: 4px solid var(--accent-color);
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+
+        .about-card h4 {
+            font-size: 20px;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .about-card p {
+            font-size: 15px;
+            color: #475569;
+        }
+
+        .valores-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .valores-list li {
+            font-size: 15px;
+            color: #475569;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .valores-list li::before {
+            content: '⚡';
+            color: var(--accent-color);
+            font-size: 14px;
+        }
+
+        /* --- 4. SERVICIOS --- */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+            text-align: center;
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+        }
+
+        .card::after {
+            content: 'Clic para detalles';
+            position: absolute;
+            bottom: 5px;
+            right: 10px;
+            font-size: 11px;
+            color: var(--accent-color);
+            font-style: italic;
+            opacity: 0.7;
+        }
+
+        .card-img {
+            height: 140px;
+            background: linear-gradient(135deg, #003366, #0056b3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 45px;
+            color: white;
+        }
+
+        .card-info {
+            padding: 25px;
+        }
+
+        .card-info h4 {
+            margin-bottom: 12px;
+            font-size: 19px;
+            color: var(--primary-color);
+        }
+
+        .card-info p {
+            font-size: 14px;
+            color: #64748b;
+            margin-bottom: 15px;
+        }
+
+        .price {
+            font-weight: bold;
+            color: var(--secondary-color);
+            font-size: 18px;
+            display: block;
+        }
+
+        /* --- 5. PROMOCIONES --- */
+        .promo-badge {
+            background-color: #ff7675;
+            color: white;
+            padding: 4px 12px;
+            font-size: 12px;
+            font-weight: bold;
+            border-radius: 50px;
+            text-transform: uppercase;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        .old-price {
+            text-decoration: line-through;
+            color: #94a3b8;
+            font-size: 14px;
+            margin-right: 8px;
+        }
+
+        .btn-register {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            margin-top: 15px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 14px;
+            transition: background-color 0.3s;
+            text-align: center;
+        }
+
+        .btn-register:hover {
+            background-color: var(--primary-color);
+        }
+
+        .btn-suggest {
+            display: inline-block;
+            background-color: var(--suggest-color);
+            color: white;
+            text-decoration: none;
+            padding: 12px 25px;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 15px;
+            transition: background-color 0.3s, transform 0.2s;
+            box-shadow: 0 4px 6px rgba(243, 156, 18, 0.2);
+        }
+
+        .btn-suggest:hover {
+            background-color: #e67e22;
+            transform: translateY(-2px);
+        }
+
+        /* --- MODAL --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(4px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 3000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 35px;
+            border-radius: 12px;
+            max-width: 550px;
+            width: 90%;
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.15);
+            position: relative;
+            transform: translateY(-20px);
+            transition: transform 0.3s ease;
+            border-top: 6px solid var(--accent-color);
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: translateY(0);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 24px;
+            background: none;
+            border: none;
+            color: #64748b;
+            cursor: pointer;
+        }
+
+        .modal-title {
+            color: var(--primary-color);
+            font-size: 22px;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .modal-body {
+            font-size: 15px;
+            color: #475569;
+        }
+
+        .modal-body ul {
+            margin-top: 12px;
+            padding-left: 20px;
+            margin-bottom: 25px;
+        }
+
+        .modal-body li {
+            margin-bottom: 8px;
+        }
+
+        /* --- UBICACIÓN Y CONTACTO --- */
+        .contact-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            background: white;
+            padding: 35px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+            border: 1px solid #e2e8f0;
+            align-items: center;
+        }
+
+        .contact-info {
+            flex: 1;
+            min-width: 280px;
+        }
+
+        .contact-info h4 {
+            color: var(--primary-color);
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+
+        .contact-info p {
+            margin-bottom: 25px;
+            font-size: 15px;
+            color: #475569;
+        }
+
+        .map-box-container {
+            flex: 1;
+            min-width: 280px;
+            height: 250px;
+            border-radius: 8px;
+            overflow: hidden; 
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+            border: 1px solid #cbd5e1;
+        }
+
+        .map-box-container iframe {
+            width: 100% !important;
+            height: 100% !important;
+            display: block;
+        }
+
+        /* --- BOTÓN FLOTANTE DE WHATSAPP --- */
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: var(--whatsapp-color);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            box-shadow: 0 4px 14px rgba(37, 211, 102, 0.4);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 2000;
+            transition: transform 0.3s ease, background-color 0.3s;
+        }
+
+        .whatsapp-btn:hover {
+            transform: scale(1.05);
+            background-color: #20ba56;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #0f172a;
+            color: #94a3b8;
+            text-align: center;
+            padding: 30px 20px;
+            font-size: 14px;
+            margin-top: 50px;
+            border-top: 3px solid var(--accent-color);
+        }
+
+        .credits {
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid #334155;
+            font-size: 13px;
+            color: #cbd5e1;
+        }
+
+        .credits strong {
+            color: var(--accent-color);
+        }
+    </style>
+</head>
+<body>
+
+    <header id="inicio">
+        <div class="logo-container">
+            <h1>BLUENOVA <span>TECHNOLOGIES</span></h1>
+            <span class="slogan">“Innovando el futuro digital”</span>
+        </div>
+    </header>
+
+    <nav>
+        <ul class="nav-links">
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#nosotros">Nosotros</a></li>
+            <li><a href="#productos">Servicios</a></li>
+            <li><a href="#promociones">Promociones</a></li>
+            <li><a href="#sugerencias">Sugerencias</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+        </ul>
+    </nav>
+
+    <div class="hero">
+        <h2>"Soluciones tecnológicas para un mundo en constante evolución."</h2>
+        <p>Impulsando la transformación digital de tu negocio</p>
+    </div>
+
+    <section id="nosotros">
+        <h3 class="section-title">Quiénes Somos</h3>
+        <div class="about-grid">
+            <div class="about-card" id="mision">
+                <h4>🎯 Misión</h4>
+                <p>Brindar soluciones tecnológicas innovadoras y accesibles que impulsen el crecimiento y la transformación digital de los negocios locales, optimizando sus procesos mediante herramientas digitales eficientes.</p>
+            </div>
+            <div class="about-card" id="vision" style="border-top-color: var(--secondary-color);">
+                <h4>👁️ Visión</h4>
+                <p>Ser reconocidos como el socio tecnológico líder en la región para la digitalización empresarial, destacando por nuestra calidad de servicio, innovación constante y compromiso con el éxito tecnológico de nuestros clientes.</p>
+            </div>
+            <div class="about-card" id="valores" style="border-top-color: var(--primary-color);">
+                <h4>💎 Valores</h4>
+                <ul class="valores-list">
+                    <li><strong>Innovación:</strong> Buscamos soluciones modernas.</li>
+                    <li><strong>Confianza:</strong> Garantizamos seguridad y transparencia.</li>
+                    <li><strong>Compromiso:</strong> Nos enfocamos en resultados reales.</li>
+                    <li><strong>Calidad:</strong> Excelencia en desarrollo y soporte.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="productos" style="background-color: white; border-top: 1px solid #e2e8f0;">
+        <h3 class="section-title">Servicios Tecnológicos Destacados</h3>
+        <div class="grid-container">
+            
+            <div class="card" onclick="mostrarPorQue('web')">
+                <div class="card-img">💻</div>
+                <div class="card-info">
+                    <h4>Diseño y Desarrollo Web</h4>
+                    <p>Páginas modernas, rápidas y adaptadas para celulares que aumentan tus ventas.</p>
+                    <span class="price">Desde S/ 350.00</span>
+                </div>
+            </div>
+
+            <div class="card" onclick="mostrarPorQue('soporte')">
+                <div class="card-img" style="background: linear-gradient(135deg, #0056b3, #00bcd4);">🔧</div>
+                <div class="card-info">
+                    <h4>Soporte Técnico de TI</h4>
+                    <p>Mantenimiento informático preventivo y correctivo eficiente para computadoras.</p>
+                    <span class="price">Cotización Inmediata</span>
+                </div>
+            </div>
+
+            <div class="card" onclick="mostrarPorQue('asesoria')">
+                <div class="card-img">🚀</div>
+                <div class="card-info">
+                    <h4>Asesoría Digital PYMES</h4>
+                    <p>Consultoría integral para digitalizar bodegas, restaurantes y emprendimientos locales.</p>
+                    <span class="price">Evaluación Gratuita</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="promociones">
+        <h3 class="section-title">Promociones de la Semana</h3>
+        <div class="grid-container">
+            
+            <div class="card" style="border: 2px solid var(--accent-color);" onclick="mostrarPorQue('promo-web')">
+                <div class="card-info" style="text-align: left;">
+                    <span class="promo-badge">¡Oferta Digital!</span>
+                    <h4>Plan Web Emprendedor Completo</h4>
+                    <p style="text-align: left; margin-bottom: 10px;">Incluye diseño de Landing Page, Botón directo de WhatsApp, Registro en mapas de Google y hosting por 1 año.</p>
+                    <p><span class="old-price">S/ 500.00</span><span class="price" style="font-size: 24px; color: var(--accent-color);">S/ 299.00</span></p>
+                    <!-- RUTA RELATIVA GLOBAL -->
+                    <a href="matricula.php" class="btn-register" onclick="event.stopPropagation()" target="_blank">📝 Adquirir Oferta</a>
+                </div>
+            </div>
+
+            <div class="card" style="border: 2px solid var(--primary-color);" onclick="mostrarPorQue('promo-soporte')">
+                <div class="card-info" style="text-align: left;">
+                    <span class="promo-badge" style="background-color: var(--primary-color);">Pack Soporte</span>
+                    <h4>Mantenimiento Corporativo Inicial</h4>
+                    <p style="text-align: left; margin-bottom: 10px;">Optimización integral de hasta 3 computadoras de tu negocio, limpieza física y diagnóstico preventivo.</p>
+                    <p><span class="old-price">S/ 250.00</span><span class="price" style="font-size: 24px;">S/ 179.00</span></p>
+                    <!-- RUTA RELATIVA GLOBAL -->
+                    <a href="matricula.php" class="btn-register" onclick="event.stopPropagation()" target="_blank">📝 Reservar Cupo</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="sugerencias" style="background-color: #fff; border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; text-align: center;">
+        <h3 class="section-title">Tu Opinión nos Importa</h3>
+        <p style="color: #475569; max-width: 600px; margin: 0 auto 25px; font-size: 16px;">
+            Queremos seguir mejorando. Si tienes alguna recomendación, idea de servicio o deseas enviarnos una sugerencia o queja para optimizar nuestra atención, utiliza nuestro formulario oficial.
+        </p>
+        <!-- RUTA RELATIVA GLOBAL -->
+        <a href="matricula.php" class="btn-suggest" target="_blank">💡 Dejar una Sugerencia o Comentario</a>
+    </section>
+
+    <div class="modal-overlay" id="modalPorQue" onclick="cerrarModalForce()">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="escapeModal()">×</button>
+            <h4 class="modal-title" id="tituloModal">¿Por qué elegir este servicio?</h4>
+            <div class="modal-body" id="contenidoModal"></div>
+        </div>
+    </div>
+
+    <section id="contacto">
+        <h3 class="section-title">Ubicación y Canales de Contacto</h3>
+        <div class="contact-container">
+            
+            <div class="contact-info">
+                <h4>📍 Sede Central de Operaciones:</h4>
+                <p>Huaral, Lima - Perú 🇵🇪</p>
+                
+                <h4>⏰ Horario de Atención Técnica:</h4>
+                <p>Lunes a Sábado: 8:00 AM - 7:00 PM</p>
+                
+                <h4>✉️ Consultas por Correo:</h4>
+                <p>contacto@bluenovatech.com</p>
+            </div>
+
+            <div class="map-box-container">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3908.455325792131!2d-77.2093556!3d-11.4939798!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x91067e3f898cb539%3A0x87dbf07e543666b!2sHuaral!5e0!3m2!1ses-419!2spe!4v1710000000000!5m2!1ses-419!2spe" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            </div>
+
+        </div>
+    </section>
+
+    <a href="https://wa.me/51999999999?text=Hola%20BlueNova%20Technologies,%20deseo%20solicitar%20una%20asesoria%20tecnologica" class="whatsapp-btn" target="_blank">
+        💬 Asesoría Inmediata por WhatsApp
+    </a>
+
+    <footer>
+        <p>© 2026 BlueNova Technologies. Todos los derechos reservados.</p>
+        <p style="font-size: 12px; margin-top: 5px; color: #64748b;">Confianza, Seguridad e Innovación Digital.</p>
+        <div class="credits">
+            <p>Desarrollado con excelencia por los estudiantes de <strong>CETPRO Público Huaral</strong>:<br><strong>ANTHONY MALLQUI</strong> | <strong>DULIA SAMARITANO</strong> | <strong>YAMILET</strong></p>
+        </div>
+    </footer>
+
+    <script>
+        const razones = {
+            'web': {
+                titulo: "🔍 ¿Por qué invertir en Diseño y Desarrollo Web?",
+                html: `<p><strong>La razón principal:</strong> Hoy en día, un negocio que no está en Internet de forma profesional, no existe para miles de clientes potenciales.</p>
+                       <ul>
+                           <li><strong>Credibilidad instantánea:</strong> Una web bien diseñada genera confianza inmediata en el consumidor.</li>
+                           <li><strong>Vendedor 24/7:</strong> Tu negocio estará abierto y mostrando información valiosa incluso fuera del horario comercial.</li>
+                           <li><strong>Adaptabilidad móvil:</strong> Diseñado con enfoque 100% responsivo para que nadie abandone la web al verla desde su celular.</li>
+                       </ul>
+                       <center><a href="matricula.php" class="btn-register" target="_blank">📝 Iniciar mi Registro Web</a></center>`
+            },
+            'soporte': {
+                titulo: "🔍 ¿Por qué es vital el Soporte Técnico de TI?",
+                html: `<p><strong>La razón principal:</strong> Prevenir fallas informáticas es hasta 5 veces más económico que reparar sistemas colapsados que paralizan tu productividad.</p>
+                       <ul>
+                           <li><strong>Cero pérdidas de tiempo:</strong> Mantenemos tus equipos rápidos para que tu personal trabaje sin interrupciones molestas.</li>
+                           <li><strong>Seguridad de datos:</strong> Protegemos tus archivos, reportes y bases de datos contra virus o fallas del disco duro.</li>
+                           <li><strong>Soporte confiable:</strong> Respaldado por técnicos capacitados listos para actuar ante cualquier emergencia técnica.</li>
+                       </ul>
+                       <center><a href="matricula.php" class="btn-register" target="_blank">📝 Solicitar Servicio Técnico</a></center>`
+            },
+            'asesoria': {
+                titulo: "🔍 ¿Por qué necesitas una Asesoría Digital PYMES?",
+                html: `<p><strong>La razón principal:</strong> Implementar tecnología sin estrategia genera gastos innecesarios. Te ayudamos a elegir exactamente lo que tu negocio requiere.</p>
+                       <ul>
+                           <li><strong>Inversión Inteligente:</strong> Evita comprar herramientas costosas; usamos soluciones óptimas y escalables.</li>
+                           <li><strong>Automatización:</strong> Aprende a digitalizar inventarios, comandas o registros de clientes fácilmente.</li>
+                           <li><strong>Crecimiento guiado:</strong> Trazamos una ruta clara para modernizar tu negocio paso a paso sin complicaciones.</li>
+                       </ul>
+                       <center><a href="matricula.php" class="btn-register" target="_blank">📝 Agendar mi Registro de Asesoría</a></center>`
+            },
+            'promo-web': {
+                titulo: "🎁 ¿Por qué aprovechar el Plan Web Emprendedor?",
+                html: `<p><strong>La razón de esta oferta:</strong> Es el paquete todo incluido ideal para lanzar tu presencia digital al mercado sin complicaciones técnicas ni cobros sorpresa.</p>
+                       <ul>
+                           <li><strong>Ahorro del 40%:</strong> Obtienes Hosting, Landing Page y Configuración de Google Maps por un precio único promocional.</li>
+                           <li><strong>Contacto directo:</strong> El botón de WhatsApp incrementa la conversión de visitantes a clientes reales en un 80%.</li>
+                           <li><strong>Visibilidad Local:</strong> Al registrarte en Google Maps, las personas de tu zona te encontrarán fácilmente al buscar tus servicios.</li>
+                       </ul>
+                       <center><a href="matricula.php" class="btn-register" target="_blank">📝 Adquirir Promoción Web</a></center>`
+            },
+            'promo-soporte': {
+                titulo: "🎁 ¿Por qué elegir el Pack Soporte Corporativo?",
+                html: `<p><strong>La razón de esta oferta:</strong> Pensado exclusivamente para dueños de negocios locales que quieren poner a punto sus computadoras principales a un costo accesible.</p>
+                       <ul>
+                           <li><strong>Precio por volumen:</strong> Optimizar 3 computadoras de forma individual costaría más; con este pack ahorras significativamente.</li>
+                           <li><strong>Diagnóstico profundo:</strong> No solo limpiamos el polvo, aceleramos el sistema operativo y eliminamos archivos basura ocultos.</li>
+                           <li><strong>Tranquilidad operativa:</strong> Aseguras que las computadoras clave de tu negocio no fallen a fin de mes.</li>
+                       </ul>
+                       <center><a href="matricula.php" class="btn-register" target="_blank">📝 Registrar mi Pack Soporte</a></center>`
+            }
+        };
+
+        function mostrarPorQue(id) {
+            const data = razones[id];
+            if (data) {
+                document.getElementById('tituloModal').innerHTML = data.titulo;
+                document.getElementById('contenidoModal').innerHTML = data.html;
+                document.getElementById('modalPorQue').classList.add('active');
+            }
+        }
+
+        function cerrarModalForce() {
+            document.getElementById('modalPorQue').classList.remove('active');
+        }
+
+        window.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                cerrarModalForce();
+            }
+        });
+    </script>
+</body>
+</html>
